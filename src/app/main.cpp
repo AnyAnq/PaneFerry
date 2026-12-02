@@ -1,5 +1,6 @@
 #include "input/keyboard.h"
 #include "app/preferences.h"
+#include "app/about.h"
 #include "ui/panel.h"
 #include <shellapi.h>
 #include <windowsx.h>
@@ -585,7 +586,8 @@ struct App {
         }
         CheckMenuRadioItem(palettes,3,4,slate?4:3,MF_BYCOMMAND);
         AppendMenuW(menu,MF_POPUP,reinterpret_cast<UINT_PTR>(palettes),L"界面配色");
-        AppendMenuW(menu,MF_SEPARATOR,0,nullptr); AppendMenuW(menu,MF_STRING,5,L"退出 PaneFerry");
+        AppendMenuW(menu,MF_SEPARATOR,0,nullptr); AppendMenuW(menu,MF_STRING,14,L"关于 PaneFerry");
+        AppendMenuW(menu,MF_STRING,5,L"退出 PaneFerry");
         POINT pt{}; GetCursorPos(&pt); SetForegroundWindow(host);
         auto cmd=TrackPopupMenuEx(menu,TPM_RETURNCMD|TPM_RIGHTBUTTON,pt.x,pt.y,host,nullptr);
         DestroyMenu(menu); for(auto bmp:swatches) if(bmp) DeleteObject(bmp);
@@ -622,6 +624,7 @@ struct App {
                 slate=next; panel.theme(slate);
             } else MessageBoxW(host,L"无法保存界面配色。",L"PaneFerry",MB_ICONWARNING);
         }
+        if(cmd==14) { keyboard.ready=false; showAbout(host); keyboard.ready=enabled; }
         if(cmd==5) PostQuitMessage(0);
     }
     static void CALLBACK event(HWINEVENTHOOK,DWORD ev,HWND h,LONG object,LONG child,DWORD,DWORD at) {
