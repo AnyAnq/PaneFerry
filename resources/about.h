@@ -1,0 +1,10 @@
+#define IDD_ABOUT 100
+#define IDC_VERSION 101
+#define IDC_PROJECT 102
+#define IDC_CHECK 103
+#define IDC_STATUS 104
+#define IDC_ALIPAY 105
+#define IDC_WECHAT 106
+#define IDC_RELEASE 107
+#define IDR_ALIPAY 201
+#define IDR_WECHAT 202
