@@ -1,0 +1,2 @@
+#include <windows.h>
+PANEFERRY_WORDMARK RCDATA "wordmark.svg"
