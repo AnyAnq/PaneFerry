@@ -1,8 +1,8 @@
 #pragma code_page(65001)
 #include <windows.h>
 #include "about.h"
-IDR_ALIPAY RCDATA "donate-alipay.jpg"
-IDR_WECHAT RCDATA "donate-wechat.png"
+IDR_ALIPAY RCDATA "donate-alipay-qr.png"
+IDR_WECHAT RCDATA "donate-wechat-qr.png"
 IDD_ABOUT DIALOGEX 0, 0, 376, 323
 STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "关于 PaneFerry"

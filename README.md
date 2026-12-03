@@ -52,7 +52,7 @@ ctest --preset release
 
 <table>
   <tr>
-    <td align="center"><img src="resources/donate-alipay-qr.svg" width="220" alt="支付宝捐赠二维码"><br><strong>支付宝</strong><br>打开支付宝扫一扫</td>
-    <td align="center"><img src="resources/donate-wechat-qr.svg" width="220" alt="微信捐赠二维码"><br><strong>微信</strong><br>打开微信扫一扫</td>
+    <td align="center"><img src="resources/donate-alipay-qr.png" width="220" alt="支付宝捐赠二维码"><br><strong>支付宝</strong><br>打开支付宝扫一扫</td>
+    <td align="center"><img src="resources/donate-wechat-qr.png" width="220" alt="微信捐赠二维码"><br><strong>微信</strong><br>打开微信扫一扫</td>
   </tr>
 </table>
