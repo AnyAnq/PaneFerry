@@ -3,7 +3,7 @@
 #include "about.h"
 IDR_ALIPAY RCDATA "donate-alipay.jpg"
 IDR_WECHAT RCDATA "donate-wechat.png"
-IDD_ABOUT DIALOGEX 0, 0, 376, 360
+IDD_ABOUT DIALOGEX 0, 0, 376, 323
 STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "关于 PaneFerry"
 FONT 9, "Microsoft YaHei UI"
@@ -16,6 +16,10 @@ BEGIN
     PUSHBUTTON "项目地址", IDC_PROJECT, 270, 60, 90, 18
     LTEXT "感谢捐赠支持项目", -1, 16, 83, 220, 13
     LTEXT "扫码自愿支持 PaneFerry 的持续开发", -1, 16, 98, 250, 13
-    CONTROL "支付宝捐赠二维码", IDC_ALIPAY, "STATIC", SS_OWNERDRAW | WS_VISIBLE, 16, 116, 162, 225
-    CONTROL "微信捐赠二维码", IDC_WECHAT, "STATIC", SS_OWNERDRAW | WS_VISIBLE, 198, 116, 162, 225
+    CONTROL "支付宝捐赠二维码", IDC_ALIPAY, "STATIC", SS_OWNERDRAW | WS_VISIBLE, 16, 116, 162, 162
+    CONTROL "微信捐赠二维码", IDC_WECHAT, "STATIC", SS_OWNERDRAW | WS_VISIBLE, 198, 116, 162, 162
+    CTEXT "支付宝", -1, 16, 283, 162, 12
+    CTEXT "打开支付宝扫一扫", -1, 16, 299, 162, 12
+    CTEXT "微信", -1, 198, 283, 162, 12
+    CTEXT "打开微信扫一扫", -1, 198, 299, 162, 12
 END

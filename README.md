@@ -4,7 +4,7 @@ PaneFerry 是一款 Windows 11 x64 原生窗口切换器。启动后，可以通
 
 项目源码采用 [GNU GPL-3.0-only](LICENSE) 许可。你可以获取、修改源码，并按许可条款重新分发。发行二进制版本时，请提供与该版本对应的完整源码和许可声明。
 
-- **安装版**：双击 `PaneFerry-0.1.1-win-x64-Setup.exe`，按向导完成安装，再从开始菜单打开 PaneFerry。程序安装在当前用户的 `%LOCALAPPDATA%\Programs\PaneFerry`，不需要管理员权限。升级时，安装器会请求正在运行的已安装版本退出；如果提示程序仍在运行，请从托盘退出后点击「重试」。要卸载，可以打开 Windows「设置 → 应用 → 安装的应用」。
+- **安装版**：双击 `PaneFerry-0.1.2-win-x64-Setup.exe`，按向导完成安装，再从开始菜单打开 PaneFerry。程序安装在当前用户的 `%LOCALAPPDATA%\Programs\PaneFerry`，不需要管理员权限。升级时，安装器会请求正在运行的已安装版本退出；如果提示程序仍在运行，请从托盘退出后点击「重试」。要卸载，可以打开 Windows「设置 → 应用 → 安装的应用」。
 - **便携版**：解压 ZIP 后双击 `PaneFerry.exe` 即可运行。如果要从便携版换成安装版，并且已经开启开机启动，请先在便携版中取消勾选并退出，再到安装版中重新勾选。两个版本共用当前用户的偏好设置。
 
 ## 使用
@@ -45,3 +45,14 @@ ctest --preset release
 - `tools/`：打包和安装器脚本。
 
 `out/` 和 `dist/` 分别用于存放本地构建和打包产物，不纳入版本控制。发布二进制版本时，应同时提供对应版本源码的获取位置。
+
+## 支持项目
+
+感谢对 PaneFerry 的支持。可自愿使用支付宝或微信扫码捐赠。
+
+<table>
+  <tr>
+    <td align="center"><img src="resources/donate-alipay-qr.svg" width="220" alt="支付宝捐赠二维码"><br><strong>支付宝</strong><br>打开支付宝扫一扫</td>
+    <td align="center"><img src="resources/donate-wechat-qr.svg" width="220" alt="微信捐赠二维码"><br><strong>微信</strong><br>打开微信扫一扫</td>
+  </tr>
+</table>
