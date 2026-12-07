@@ -36,7 +36,7 @@ struct App {
     MonitorChoice monitorChoice{};
     GroupDisplay groupDisplay{};
     Shortcut activeShortcut{noShortcut};
-    bool enabled{},slate{},grouping{},pendingRefresh{},desktopReady{},hookReady{},selectionDirty{};
+    bool enabled{},slate{},grouping{},pendingRefresh{},desktopReady{},selectionDirty{};
     unsigned chord{}; DWORD startedAt{},lastRefresh{},proofTime{}; Id proven{};
     UINT taskbar{}; NOTIFYICONDATAW tray{};
     std::vector<HWINEVENTHOOK> events;
@@ -89,7 +89,7 @@ struct App {
         desktopReady=catalog.initialize(); refresh();
         watchWindows();
         bool graphics=panel.create(host); panel.theme(slate);
-        hookReady=keyboard.start(host);
+        const bool hookReady=keyboard.start(host);
         enabled=graphics && desktopReady && hookReady && events.size()==5;
         keyboard.ready=enabled; taskbar=RegisterWindowMessageW(L"TaskbarCreated"); updateTray(NIM_ADD); return true;
     }
@@ -104,7 +104,8 @@ struct App {
     void resume() {
         watchWindows();
         if(!desktopReady) desktopReady=catalog.initialize();
-        if(!hookReady) { keyboard.stop(); hookReady=keyboard.start(host); }
+        // Windows can silently remove a low-level hook after it times out.
+        const bool hookReady=keyboard.start(host);
         bool graphics=panel.handle()?panel.probe():panel.create(host);
         refresh(); enabled=graphics && desktopReady && hookReady && events.size()==5;
         keyboard.ready=enabled; updateTray();

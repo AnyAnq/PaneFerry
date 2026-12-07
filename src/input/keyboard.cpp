@@ -22,14 +22,22 @@ HWND Keyboard::origin(unsigned serial,Shortcut& shortcut) const {
     shortcut=start.shortcut; return start.window.load();
 }
 bool Keyboard::start(HWND sink) {
+    stop();
+    captured_=bypass_=noShortcut;
+    activeSerial_=0;
+    pinned_=false;
+    for(auto& start:starts_) start.serial=0;
+    for(auto& pending:swallowUp_) pending=false;
     sink_ = sink;
     HANDLE started = CreateEventW(nullptr,TRUE,FALSE,nullptr);
     if (!started) return false;
     bool installed = false;
     worker_ = std::thread([this,started,&installed]{
         instance_ = this; threadId_ = GetCurrentThreadId();
-        leftShift_=(GetAsyncKeyState(VK_LSHIFT)&0x8000)!=0; rightShift_=(GetAsyncKeyState(VK_RSHIFT)&0x8000)!=0;
-        leftWin_=(GetAsyncKeyState(VK_LWIN)&0x8000)!=0; rightWin_=(GetAsyncKeyState(VK_RWIN)&0x8000)!=0;
+        auto down=[](int vk) { return (GetAsyncKeyState(vk)&0x8000)!=0; };
+        leftAlt_=down(VK_LMENU); rightAlt_=down(VK_RMENU);
+        leftShift_=down(VK_LSHIFT); rightShift_=down(VK_RSHIFT);
+        leftWin_=down(VK_LWIN); rightWin_=down(VK_RWIN);
         MSG msg{}; PeekMessageW(&msg,nullptr,0,0,PM_NOREMOVE);
         HHOOK hook = SetWindowsHookExW(WH_KEYBOARD_LL,callback,GetModuleHandleW(nullptr),0);
         installed = hook != nullptr;
