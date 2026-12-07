@@ -1,4 +1,4 @@
-PaneFerry 0.1.2
+PaneFerry 0.1.3
 Windows 11 x64
 
 PaneFerry 源码以 GNU GPL-3.0-only 许可发布，许可全文见随附的 LICENSE。发布二进制时应同时提供对应版本的完整源码及许可声明。
